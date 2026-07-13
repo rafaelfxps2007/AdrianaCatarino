@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="shortcut icon" type="image/x-icon" href="Logo.ico">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adriana Catarino - Design de Sobrancelhas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF6EE;
+    --ivory-deep:#F4ECDF;
+    --espresso:#2E1C13;
+    --espresso-soft:#4A3226;
+    --rose:#C77B85;
+    --rose-deep:#AE5D68;
+    --gold:#B98A4A;
+    --gold-soft:#D9B98A;
+    --card:#F2E7D9;
+    --line:rgba(46,28,19,0.14);
+    --shadow:0 20px 50px rgba(46,28,19,0.12);
+    --radius:22px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--espresso);
+    font-family:'Jost', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    margin:0;
+    color:var(--espresso);
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit;}
+
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- brand mark ---------- */
+  .brandmark{
+    position:fixed;
+    top:26px;
+    left:32px;
+    z-index:60;
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    letter-spacing:0.04em;
+    color:var(--espresso);
+    display:flex;
+    align-items:center;
+    gap:9px;
+    mix-blend-mode:normal;
+  }
+  .brandmark .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--rose);
+    box-shadow:0 0 0 3px rgba(199,123,133,0.25);
+  }
+
+  /* ---------- floating CTA ---------- */
+  .floating-cta{
+    position:fixed;
+    right:28px;
+    bottom:28px;
+    z-index:60;
+    background:var(--espresso);
+    color:var(--ivory);
+    border:none;
+    padding:15px 22px;
+    border-radius:999px;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(46,28,19,0.28);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .35s ease, box-shadow .35s ease;
+    opacity:0;
+    transform:translateY(14px);
+    pointer-events:none;
+  }
+  .floating-cta:hover{transform:translateY(-3px); box-shadow:0 16px 34px rgba(46,28,19,0.34);}
+  .floating-cta svg{width:16px; height:16px;}
+
+  /* ---------- brow-map divider (signature element) ---------- */
+  .browmap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:56px 0;
+    color:var(--gold);
+    user-select:none;
+  }
+  .browmap svg{width:min(420px,80%); height:28px;}
+  .browmap .label{
+    font-family:'Jost';
+    font-size:0.68rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--espresso-soft);
+    opacity:0.55;
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:140px 32px 80px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(199,123,133,0.16), transparent 65%),
+      radial-gradient(45% 40% at 85% 90%, rgba(185,138,74,0.14), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-arch{
+    position:absolute;
+    top:8%;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(900px, 140vw);
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .hero-eyebrow-label{
+    font-size:0.72rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+    position:relative;
+    z-index:2;
+  }
+  .hero h1{
+    position:relative;
+    z-index:2;
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    font-weight:450;
+    max-width:920px;
+    line-height:1.08;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:450;
+    position:relative;
+  }
+  .hero p.sub{
+    position:relative;
+    z-index:2;
+    margin:26px 0 44px;
+    max-width:520px;
+    font-size:1.08rem;
+    color:var(--espresso-soft);
+  }
+  .btn-primary{
+    position:relative;
+    z-index:2;
+    background:var(--gold);
+    color:var(--espresso);
+    border:none;
+    padding:18px 40px;
+    border-radius:999px;
+    font-size:0.95rem;
+    letter-spacing:0.04em;
+    cursor:pointer;
+    transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
+    box-shadow:0 14px 34px rgba(46,28,19,0.22);
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 20px 40px rgba(46,28,19,0.3);}
+  .btn-primary:focus-visible, .floating-cta:focus-visible, .btn-secondary:focus-visible{
+    outline:3px solid var(--rose-deep);
+    outline-offset:3px;
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:34px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:0.65rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--espresso-soft);
+    opacity:0.5;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .scroll-cue .line{
+    width:1px; height:34px;
+    background:var(--espresso-soft);
+    animation:scrollpulse 2.2s ease-in-out infinite;
+  }
+  .brandmark{
+    position: absolute;
+    top: 26px;
+    left: 32px;
+  }
+  @keyframes scrollpulse{
+    0%,100%{transform:scaleY(0.4); opacity:0.3;}
+    50%{transform:scaleY(1); opacity:0.8;}
+  }
+
+  /* ================= REVEAL ================= */
+  .reveal{
+    opacity:0;
+    transform:translateY(34px);
+    transition:opacity .9s cubic-bezier(.16,.8,.28,1), transform .9s cubic-bezier(.16,.8,.28,1);
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  /* ================= SOBRE ================= */
+  .sobre{
+    padding:40px 0 20px;
+  }
+  .sobre-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:70px;
+    align-items:center;
+  }
+  .sobre-photo{
+    position:relative;
+  }
+  .sobre-photo .frame{
+    background:linear-gradient(155deg, var(--gold), var(--espresso));
+    border-radius:34px 34px 34px 34px;
+    padding:26px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .sobre-photo svg{width:100%; height:auto; display:block;}
+  .sobre-photo .badge{
+    position:absolute;
+    bottom:-22px;
+    right:-18px;
+    background:var(--espresso);
+    color:var(--ivory);
+    border-radius:999px;
+    padding:16px 22px;
+    text-align:center;
+    box-shadow:0 14px 30px rgba(46,28,19,0.25);
+  }
+  .sobre-photo .badge strong{
+    display:block;
+    font-family:'Fraunces';
+    font-size:1.5rem;
+  }
+  .sobre-photo .badge span{
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    opacity:0.8;
+  }
+  .sobre-text .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    margin-bottom:16px;
+    display:block;
+  }
+  .sobre-text h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+    margin-bottom:22px;
+    line-height:1.2;
+  }
+  .sobre-text p{
+    color:var(--espresso-soft);
+    font-size:1.02rem;
+    margin-bottom:16px;
+    max-width:520px;
+  }
+  .sobre-stats{
+    display:flex;
+    gap:36px;
+    margin-top:30px;
+    flex-wrap:wrap;
+  }
+  .sobre-stats div{border-left:2px solid var(--gold-soft); padding-left:14px;}
+  .sobre-stats strong{
+    display:block;
+    font-family:'Fraunces';
+    font-size:1.6rem;
+    color:var(--espresso);
+  }
+  .sobre-stats span{
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    color:var(--espresso-soft);
+  }
+
+  /* ================= SERVICOS ================= */
+  .servicos{padding:20px 0 20px;}
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 56px;
+  }
+  .section-head .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:16px;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.6vw, 2.7rem);
+    line-height:1.2;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--espresso-soft);
+  }
+
+  .servicos-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .servico-card{
+    background:var(--card);
+    border-radius:20px;
+    padding:34px 28px;
+    transition:transform .4s cubic-bezier(.16,.8,.28,1), box-shadow .4s ease, background .4s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .servico-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 22px 40px rgba(46,28,19,0.15);
+    background:var(--ivory-deep);
+  }
+  .servico-card .icon{
+    width:46px; height:46px;
+    margin-bottom:20px;
+    color: var(--gold);
+  }
+  .servico-card h3{
+    font-size:1.2rem;
+    margin-bottom:10px;
+    font-weight:500;
+  }
+  .servico-card p{
+    color:var(--espresso-soft);
+    font-size:0.92rem;
+  }
+
+  /* ================= GALERIA ================= */
+  .galeria{padding:30px 0 40px;}
+  .galeria-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:40px;
+  }
+  .galeria-item{
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    position:relative;
+    aspect-ratio:4/5;
+    box-shadow:0 10px 26px rgba(46,28,19,0.08);
+    transition:transform .5s cubic-bezier(.16,.8,.28,1), box-shadow .5s ease;
+  }
+  .galeria-item svg{width:100%; height:100%; display:block;}
+  .galeria-item .cap{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding:18px 20px;
+    background:linear-gradient(0deg, rgba(46,28,19,0.72), transparent);
+    color:var(--ivory);
+    font-family:'Fraunces';
+    font-size:1rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .galeria-item .expand-hint{
+    width:30px; height:30px;
+    border-radius:50%;
+    background:rgba(251,246,238,0.18);
+    border:1px solid rgba(251,246,238,0.5);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.85rem;
+  }
+  .galeria-item:nth-child(2){aspect-ratio:4/5;}
+
+  /* lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(46,28,19,0.86);
+    display:flex; 
+    align-items:center; 
+    justify-content:center;
+    padding:40px;
+    opacity:0; pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .lightbox.open{opacity:1; pointer-events:auto;}
+  .lightbox-inner{
+    border:24px;
+    max-width:560px;
+    width:100%;
+    overflow:hidden;
+    transform:scale(0.92);
+    transition:transform .35s cubic-bezier(.16,.8,.28,1);
+  }
+  .lightbox.open .lightbox-inner{transform:scale(1);}
+  .lightbox-inner .art{aspect-ratio:4/5; width:100%;}
+  .lightbox-caption{
+    padding:22px 26px 26px;
+  }
+  .lightbox-caption h3{font-size:1.3rem; margin-bottom:6px;}
+  .lightbox-caption p{color:var(--espresso-soft); font-size:0.92rem; margin:0;}
+  .lightbox-close{
+    position:absolute;
+    top:28px; right:34px;
+    background:none;
+    border:1px solid rgba(251,246,238,0.5);
+    color:var(--ivory);
+    width:42px; height:42px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:1.1rem;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .lightbox-close:hover{background:rgba(251,246,238,0.15); transform:rotate(90deg);}
+
+  /* ================= AVALIACOES (mural) ================= */
+  .avaliacoes{
+    padding:30px 0 40px;
+    position:relative;
+  }
+  .mural{
+    background:
+      repeating-linear-gradient(0deg, rgba(46,28,19,0.045) 0px, rgba(46,28,19,0.045) 1px, transparent 1px, transparent 34px),
+      repeating-linear-gradient(90deg, rgba(46,28,19,0.045) 0px, rgba(46,28,19,0.045) 1px, transparent 1px, transparent 34px),
+      var(--card);
+    border-radius:30px;
+    padding:70px 44px;
+    position:relative;
+    box-shadow:inset 0 2px 10px rgba(46,28,19,0.06);
+  }
+  .mural-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:36px 26px;
+  }
+  .pin-card{
+    background:var(--ivory);
+    padding:22px 22px 20px;
+    box-shadow:0 14px 26px rgba(46,28,19,0.16);
+    position:relative;
+  }
+  .pin-card:hover{transform:rotate(0deg) translateY(-4px); transition:transform .35s ease; z-index:5;}
+  .pin-card .pin{
+    position:absolute;
+    top:-12px; left:50%;
+    transform:translateX(-50%);
+    width:20px; height:20px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffffff, var(--gold));
+    box-shadow:0 4px 8px rgba(46,28,19,0.35);
+  }
+  .pin-card .stars{
+    font-family:'Jost';
+    color:var(--gold);
+    letter-spacing:2px;
+    font-size:0.95rem;
+    margin-bottom:10px;
+  }
+  .pin-card p.quote{
+    font-size:1.3rem;
+    line-height:1.35;
+    color:var(--espresso);
+    margin:0 0 14px;
+  }
+  .pin-card .who{
+    font-family:'Jost';
+    font-size:0.78rem;
+    letter-spacing:0.03em;
+    color:var(--espresso-soft);
+    text-transform:none;
+  }
+  .pin-card .who strong{color:var(--gold); font-weight:500;}
+
+  /* ================= CONTATO ================= */
+  .contato{
+    padding:50px 0 40px;
+  }
+  .contato-panel{
+    border-radius:44px;
+    padding:64px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:60px;
+    max-width:709px;
+    margin:0 auto;
+    position:relative;
+    overflow:hidden;
+  }
+  .contato-panel::before{
+    content:'';
+    position:absolute;
+    top:-18%;
+    right:-8%;
+    width:260px;
+    height:260px;
+    pointer-events:none;
+  }
+  .contato-info{
+    position:relative;
+    z-index:1;
+    max-width:620px;
+  }
+ 
+  .subtitulo-contato {
+    text-align: center;
+    width: 100%; /* Garante que ele ocupe a largura total para poder centralizar */
+    display: block; /* Caso seja um elemento inline como <span> */
+      margin: auto;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 18px;
+}
+  .contato-info .eyebrow{
+    margin: auto;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:18px;
+  }
+  .contato-info h2{
+    color:var(--espresso);
+    font-size:clamp(1.8rem, 3vw, 2.4rem);
+    line-height:1.2;
+    margin-bottom:20px;
+  }
+  .contato-info p{
+    color:var(--espresso);
+    max-width:400px;
+    margin-bottom:30px;
+  }
+  .contato-list{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:16px;}
+  .contato-list li{
+    display:flex; align-items:center; gap:14px;
+    font-size:0.95rem;
+    color:var(--espresso);
+  }
+  .contato-list svg{width:19px; height:19px; color:var(--rose);}
+
+  .form-field{margin-bottom:18px;}
+  .form-field label{
+    display:block;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(251,246,238,0.6);
+    margin-bottom:8px;
+  }
+  .form-field input, .form-field textarea{
+    width:100%;
+    background:rgba(251,246,238,0.06);
+    border:1px solid rgba(251,246,238,0.22);
+    border-radius:12px;
+    padding:14px 16px;
+    color:var(--ivory);
+    font-family:'Jost';
+    font-size:0.95rem;
+    transition:border .3s ease, background .3s ease;
+  }
+  .form-field input::placeholder, .form-field textarea::placeholder{color:rgba(251,246,238,0.35);}
+  .form-field input:focus, .form-field textarea:focus{
+    outline:none;
+    border-color:var(--rose);
+    background:rgba(251,246,238,0.1);
+  }
+  .form-field textarea{min-height:100px; resize:vertical;}
+  .btn-secondary{
+    background:var(--gold);
+    color:var(--espresso);
+    border:none;
+    padding:16px 58px;
+    border-radius:999px;
+    font-size:0.92rem;
+    letter-spacing:0.03em;
+    cursor:pointer;
+    transition:background .3s ease, transform .3s ease;
+    width: fit-content;
+    display: block;
+    margin: 24px auto 0;
+    font-family: 'Fraunces', serif;
+  }
+  .btn-secondary:hover{background:var(-gold-soft); transform:translateY(-2px);}
+  .form-note{
+    font-size:0.78rem;
+    color:rgba(251,246,238,0.5);
+    margin-top:12px;
+    min-height:18px;
+  }
+
+  footer{
+    text-align:center;
+    padding:36px 32px 40px;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    color:var(--espresso-soft);
+    opacity:0.6;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:920px){
+    .sobre-grid{grid-template-columns:1fr; gap:50px;}
+    .servicos-grid{grid-template-columns:repeat(2,1fr);}
+    .galeria-grid{grid-template-columns:repeat(2,1fr);}
+    .mural-grid{grid-template-columns:repeat(2,1fr);}
+    .contato-panel{grid-template-columns:1fr; padding:44px 30px;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .brandmark{left:20px; top:20px; font-size:0.9rem;}
+    .floating-cta{right:16px; bottom:16px; padding:13px 18px; font-size:0.8rem;}
+    .servicos-grid{grid-template-columns:1fr;}
+    .galeria-grid{grid-template-columns:1fr;}
+    .galeria-item.tall{grid-row:auto;}
+    .mural-grid{grid-template-columns:1fr;}
+    .mural{padding:50px 20px;}
+    .sobre-photo .badge{right:6px;}
+    .contato-panel{padding:34px 22px; margin: auto;}
+    .hero{padding-top:120px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="brandmark"> Adriana Catarino</div>
+
+  <button class="floating-cta" id="floatingCta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12h8M8 8h5M8 16h8"/><rect x="3" y="4" width="18" height="16" rx="4"/></svg>
+    Agendar horário
+  </button>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <span class="hero-eyebrow-label reveal">Adriana Catarino Designer</span>
+    <h1 class="reveal">Design preciso, resultado impecável.</h1>
+    <p class="sub reveal">Trabalhamos com excelência, valorizando sua beleza única</p>
+    <button class="btn-primary reveal" id="heroCta">Agendar meu horário</button>
+    <div class="scroll-cue"><span>role a página</span><span class="line"></span></div>
+  </section>
+
+  <!-- ===================== SOBRE ===================== -->
+  <section class="sobre" id="sobre">
+    <div class="wrap sobre-grid">
+      <div class="sobre-photo reveal">
+        <div class="frame">
+            <img src="drica.jpeg" alt="Adriana Catarino" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;"/>
+          </div>
+      </div>
+      <div class="sobre-text reveal">
+        <h2>Olá, eu sou a Adriana.</h2>
+        <p>Especialista em design de sobrancelhas, atuando com excelência e dedicação para entregar resultados que vão além da estética, com um olhar humanizado e atento aos detalhes,  busco realçar a beleza natural de cada cliente, valorizando seus traços únicos, cada atendimento é planejado para ser uma experiência de cuidado e bem-estar, onde a precisão técnica se une à paixão por transformar olhares e devolver a autoconfiança de quem passa pelo meu espaço. </p>
+        <p></p>
+        <div class="sobre-stats">
+        </div>
+      </div>
+    </div>
+  </section><br><br><br><br>
+
+  <!-- ===================== SERVICOS ===================== -->
+  <section class="servicos" id="servicos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Serviços</span>
+        <h2>Conheça os procedimentos que valorizam sua beleza.</h2>
+        <p>Consulte Valores</p>
+      </div>
+      <div class="servicos-grid">
+
+        <div class="servico-card reveal">
+          <img src="png/eyebrows.png" class="icon" alt="Design de Sobrancelha">
+          <h3>Design de Sobrancelha Personalizado (Masculino e Feminino)</h3>
+          <p>Realce sua beleza com um design feito para o seu rosto.</p>
+        </div>
+
+        <div class="servico-card reveal">
+          <img src="png/henna.png" class="icon" alt="Design de Sobrancelha">
+          <h3>Design Personalizado com Aplicação de Henna</h3>
+          <p>Sobrancelhas preenchidas, definidas e com efeito natural.</p>
+        </div>
+
+        <div class="servico-card reveal">
+          <img src="png/pipette.png" class="icon" alt="Design de Sobrancelha">
+          <h3>Design Personalizado com Aplicação de Coloração</h3>
+          <p>Mais definição, intensidade e beleza por muito mais tempo.</p>
+        </div>
+
+        <div class="servico-card reveal">
+          <img src="png/tweezers.png" class="icon" alt="Design de Sobrancelha">
+          <h3>Micropigmentação de Sobrancelhas</h3>
+          <p>Sobrancelhas perfeitas todos os dias, com praticidade e naturalidade.</p>
+        </div>
+
+        <div class="servico-card reveal">
+          <img src="png/waxing.png" class="icon" alt="Design de Sobrancelha">
+          <h3>Epilação Corporal com Cera</h3>
+          <p>Pele lisa, macia e livre dos pelos por mais tempo.</p>
+        </div>
+
+        <div class="servico-card reveal">
+          <img src="png/spool.png" class="icon" alt="Design de Sobrancelha">
+          <h3>Epilação Facial com Linha</h3>
+          <p>Precisão, delicadeza e acabamento impecável para o rosto.</p>
+        </div>
+
+        <div class="servico-card reveal">
+          <img src="png/ear.png" class="icon" alt="Design de Sobrancelha">
+          <h3>Epilação de Orelha</h3>
+          <p>Remoção rápida para um visual limpo e bem cuidado.</p>
+        </div>
+
+        <div class="servico-card reveal">
+          <img src="png/nose_2492699.png" class="icon" alt="Design de Sobrancelha">
+          <h3>Epilação de Nariz</h3>
+          <p>Higiene, conforto e aparência impecável em poucos minutos.</p>
+        </div>
+      </div>
+    </div>
+  </section><br><br><br><br>
+
+  <!-- ===================== GALERIA ===================== -->
+  <section class="galeria" id="galeria">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nossos Resultados</span>
+        <h2>Cada detalhe faz toda diferença</h2>
+        <p>Clique em qualquer trabalho para ver em detalhe.</p>
+      </div>
+
+      <div class="galeria-grid" id="galeriaGrid">
+        <!-- items injected with same markup style; written statically below -->
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <div class="lightbox-inner">
+      <div class="art" id="lightboxArt"></div>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div><br><br><br><br>
+
+  <!-- ===================== AVALIACOES / MURAL ===================== -->
+  <section class="avaliacoes" id="avaliacoes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Avaliações</span>
+        <h2>A satisfação de nossas clientes é o meu maior objetivo.</h2>
+        <p>A opinião de quem confia em meu trabalho</p>
+      </div>
+
+      <div class="mural reveal">
+        <div class="mural-grid">
+
+          <div class="pin-card"><div class="pin"></div>
+            <div class="stars">★★★★★</div>
+            <p class="quote">Não troco a Adriana por ninguém! Só ela quem faz minha sobrancelha. É perfeita!
+             Todas as amigam que indicam também amam o trabalho dela! Além do ótimo atendimento, ainda tem uma maca que faz massagem durante os procedimentos que amo!</p>
+            <div class="who">— <strong>Flávia Bezerra.</strong></div>
+          </div>
+
+          <div class="pin-card"><div class="pin"></div>
+            <div class="stars">★★★★★</div>
+            <p class="quote">Eu e minha família fazemos sobrancelha com a Adriana há 10 anos. Adoramos e super recomendamos. Ótima profissional, atendimento excelente. Sobrancelha é um procedimento que tem que ser feito com uma profissional de confiança. Confio na Dri de olhos fechados.</p>
+            <div class="who">— <strong>Layane Ferreira.</strong></div>
+          </div>
+
+          <div class="pin-card"><div class="pin"></div>
+            <div class="stars">★★★★★</div>
+            <p class="quote">Sou cliente fiel e não troco por nada! O trabalho é sempre impecável, com muito cuidado e atenção aos detalhes. O ambiente é aconchegante e o atendimento faz toda diferença. Minhas sobrancelhas ficam sempre perfeitas. Recomendo de olhos fechados!</p>
+            <div class="who">— <strong>Maria Luiza Leite Ponte</strong></div>
+          </div>
+
+          <div class="pin-card"><div class="pin"></div>
+            <div class="stars">★★★★★</div>
+            <p class="quote">Atendimento mais que humanizado, feitinho para a necessidade de cada cliente. Valor acessível + ótimo atendimento + ótimo trabalho = autoestima e bem-estar recuperados de forma instantânea!</p>
+            <div class="who">— <strong>Brunna Almeida</strong></div>
+          </div>
+
+          <div class="pin-card"><div class="pin"></div>
+            <div class="stars">★★★★★</div>
+            <p class="quote">Adriana Catarino espaço de beleza foi onde encontrei as melhores profissionais, minhas sobrancelhas foram transformadas. Muito obrigada pelo carinho e cuidado para com seus clientes, muito feliz com o resultado.</p>
+            <div class="who">— <strong>Divanete Sampaio</strong></div>
+          </div>
+
+          <div class="pin-card"><div class="pin"></div>
+            <div class="stars">★★★★★</div>
+            <p class="quote">Espaço maravilhoso. Como sobre a Adriana sempre pensando no melhor para suas clientes sempre solicita, paciente e atenciosa. Continue sempre assim que esse é o seu diferencial.</p>
+            <div class="who">— <strong>Gabriélle Rodrigues Martins</strong></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTATO ===================== -->
+  <section class="contato" id="contato">
+    <div class="wrap">
+      <div class="contato-panel reveal">
+        <div class="contato-info">
+          <span class="subtitulo-contato">Contato</span>
+          <h2>Entre em contato para agendar seu horário</h2>
+          <p>Estou disponível para agendamentos via WhatsApp. Envie sua mensagem e responderei o mais rápido possível.</p>
+          <ul class="contato-list">
+            <li><img width="20" height="20" src="https://img.icons8.com/ios/50/instagram-new--v1.png" alt="instagram-new--v1"/><a href="https://www.instagram.com/espacoadrianacatarino/" target="_blank">@espaçoadrianacatarino</a></li>
+          </ul>
+          <button class="btn-secondary" onclick="window.open('https://wa.me/5561985521278')">Fazer agendamento</button>
+          <p class="form-note" id="formNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  // ---------- smooth scroll to contact ----------
+  function scrollToContact(){
+    document.getElementById('contato').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.getElementById('heroCta').addEventListener('click', scrollToContact);
+  document.getElementById('floatingCta').addEventListener('click', scrollToContact);
+
+  // ---------- floating cta visibility ----------
+  const floatingCta = document.getElementById('floatingCta');
+  const heroEl = document.getElementById('hero');
+  const heroObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      floatingCta.classList.toggle('show', !entry.isIntersecting);
+    });
+  }, {threshold:0.15});
+  heroObserver.observe(heroEl);
+
+  // ---------- scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el=>revealObserver.observe(el));
+
+  // ---------- gallery data ----------
+  const galeriaData = [
+    {
+      title:'',
+      desc:'',
+      img:'s1.jpeg',
+      imgBig:'s1.jpeg'
+    },
+    {
+      title:'',
+      desc:'',
+      img:'s2.jpeg',
+      imgBig:'s2.jpeg'
+    },
+    {
+      title:'',
+      desc:'',
+      img:'s3.jpeg',
+      imgBig:'s3.jpeg'
+    },
+    {
+      title:'',
+      desc:'',
+      img:'s7.jpeg',
+      imgBig:'s7.jpeg'
+    },
+    {
+      title:'',
+      desc:'',
+      img:'s5.jpeg',
+      imgBig:'s5.jpeg'
+    },
+    {
+      title:'',
+      desc:'',
+      img:'s6.jpeg',
+      imgBig:'s6.jpeg'
+    }
+  ];
+
+  function browSVG(item, big){
+    const src = big ? (item.imgBig || item.img) : item.img;
+    if(src){
+      return `<img src="${src}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;display:block;"/>`;
+    }
+
+    const w = big ? 480 : 150, h = big ? 600 : (item.tall ? 186 : 150);
+    const scaleX = w/150, scaleY = h/(item.tall?186:150);
+    let hairMarks = '';
+    if(item.hairsDense || item.hairs || item.hairsLight){
+      const count = item.hairsDense ? 22 : item.hairsLight ? 10 : 15;
+      const opacity = item.hairsLight ? 0.35 : 0.85;
+      for(let i=0;i<count;i++){
+        const t = i/(count-1);
+        const x = 20 + t*112;
+        const y = 70 - Math.sin(t*Math.PI)*38;
+        hairMarks += `<line x1="${x}" y1="${y}" x2="${x-2+Math.random()*4}" y2="${y-9}" stroke="#2E1C13" stroke-width="1.1" stroke-linecap="round" opacity="${opacity}"/>`;
+      }
+    }
+    let strokeWidth = item.bold ? 7 : 5;
+    let strokeColor = item.filled ? '#8A4A2E' : '#2E1C13';
+    return `
+    <svg viewBox="0 0 150 ${item.tall?186:150}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="150" height="${item.tall?186:150}" fill="${item.bg}"/>
+      <path d="M0 ${item.tall?150:120} L150 ${item.tall?150:120}" stroke="#B98A4A" stroke-width="0.6" stroke-dasharray="1 6" opacity="0.5"/>
+      <path d="${item.path}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-linecap="round" ${item.glossy?'opacity="0.9"':''}/>
+      ${item.glossy ? `<path d="${item.path}" fill="none" stroke="#F4ECDF" stroke-width="1.4" stroke-linecap="round" opacity="0.6" transform="translate(0,-2)"/>` : ''}
+      ${hairMarks}
+      <circle cx="20" cy="${item.tall?78:66}" r="2.6" fill="#C77B85"/>
+      <circle cx="130" cy="${item.tall?70:60}" r="2.6" fill="#C77B85"/>
+    </svg>`;
+  }
+
+  const galeriaGrid = document.getElementById('galeriaGrid');
+  galeriaData.forEach((item, idx)=>{
+    const div = document.createElement('div');
+    div.className = 'galeria-item reveal' + (item.tall ? ' tall' : '');
+    div.innerHTML = browSVG(item, false) + `<div class="cap"><span>${item.title}</span><span class="expand-hint">＋</span></div>`;
+    div.addEventListener('click', ()=>openLightbox(idx));
+    galeriaGrid.appendChild(div);
+  });
+
+  // re-observe newly created reveal items
+  document.querySelectorAll('.galeria-item.reveal').forEach(el=>revealObserver.observe(el));
+
+  // ---------- lightbox ----------
+  const lightbox = document.getElementById('lightbox');
+  const lightboxArt = document.getElementById('lightboxArt');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(idx){
+    const item = galeriaData[idx];
+    lightboxArt.innerHTML = browSVG(item, true);
+    lightboxTitle.textContent = item.title;
+    lightboxDesc.textContent = item.desc;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
